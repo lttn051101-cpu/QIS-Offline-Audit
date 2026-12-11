@@ -1,0 +1,31 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.tat.qisaudit'
+    compileSdk 34
+
+    signingConfigs {
+        release {
+            storeFile file('qis-release.jks')
+            storePassword 'qisoffline2026'
+            keyAlias 'qisapp'
+            keyPassword 'qisoffline2026'
+        }
+    }
+
+    defaultConfig {
+        applicationId 'com.tat.qisaudit'
+        minSdk 26
+        targetSdk 34
+        versionCode 39
+        versionName '3.6.2'
+    }
+
+    buildTypes {
+        debug { signingConfig signingConfigs.release }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+}
